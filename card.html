@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Optional: Cute fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fff4f7;
+      --card-bg: #ffffff;
+      --accent: #ff6b8b;
+      --accent-soft: #ffe1ea;
+      --text-main: #503047;
+      --text-soft: #8f6e85;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.12);
+      --radius-card: 32px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ffe8f0, var(--bg));
+      color: var(--text-main);
+      overflow-y: scroll;
+      scroll-behavior: smooth;
+    }
+
+    /* Scroll snapping container */
+    .pages {
+      scroll-snap-type: y mandatory;
+    }
+
+    .page {
+      min-height: 100vh;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    /* Card that feels like a physical card */
+    .card {
+      width: min(800px, 100%);
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      padding: 32px 26px 30px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 182, 193, 0.6);
+      animation: fadeInUp 0.75s ease-out;
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Decorative hearts */
+    .card::before,
+    .card::after {
+      content: "♥";
+      position: absolute;
+      font-size: 54px;
+      color: rgba(255, 182, 193, 0.18);
+      z-index: 0;
+    }
+
+    .card::before {
+      top: -18px;
+      left: 14px;
+    }
+
+    .card::after {
+      bottom: -10px;
+      right: 24px;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .tag span.heart {
+      font-size: 14px;
+    }
+
+    h1, h2 {
+      font-family: "Playfair Display", serif;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 32px);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 22px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      background: linear-gradient(to right, #ffe2ea, #fff4f7);
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px dashed rgba(255, 169, 188, 0.8);
+      font-size: 14px;
+      color: var(--text-soft);
+      margin: 18px 0 8px;
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .list li {
+      padding: 8px 0;
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .list li span.bullet {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      margin-top: 12px;
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-soft);
+      border-left: 3px solid var(--accent-soft);
+      padding-left: 14px;
+      margin-top: 6px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--text-soft);
+      text-align: right;
+    }
+
+    .signature {
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      margin-top: 6px;
+    }
+
+    .centered {
+      text-align: center;
+    }
+
+    .big-heart {
+      font-size: 44px;
+      margin: 12px 0 2px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 182, 193, 0.8);
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 12px;
+    }
+
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .memory {
+      background: #fff7fb;
+      border-radius: 18px;
+      padding: 10px 11px 12px;
+      border: 1px solid rgba(255, 189, 205, 0.7);
+      font-size: 13px;
+    }
+
+    .memory-title {
+      font-weight: 500;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .memory small {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-soft);
+      font-size: 11px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-soft {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: default;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 169, 188, 0.9);
+      background: transparent;
+      cursor: default;
+      color: var(--text-main);
+    }
+
+    /* Right side navigation dots */
+    .nav-dots {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .nav-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 150, 180, 0.9);
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-dot:hover {
+      transform: scale(1.1);
+      background: #ffe4ee;
+    }
+
+    .nav-dot.active {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 132, 167, 0.3);
+    }
+
+    /* Small screen tweaks */
+    @media (max-width: 600px) {
+      .card {
+        padding: 26px 20px 22px;
+        border-radius: 22px;
+      }
+
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-dots {
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Dots -->
+  <div class="nav-dots">
+    <div class="nav-dot active" data-target="#cover"></div>
+    <div class="nav-dot" data-target="#story"></div>
+    <div class="nav-dot" data-target="#reasons"></div>
+    <div class="nav-dot" data-target="#memories"></div>
+    <div class="nav-dot" data-target="#letter"></div>
+  </div>
+
+  <div class="pages">
+    <!-- PAGE 1: Cover -->
+    <section class="page" id="cover">
+      <div class="card">
+        <div class="card-content centered">
+          <div class="tag">
+            <span class="heart">💌</span>
+            For my favourite person
+          </div>
+          <h1>Happy Valentine's Day, <span id="her-name">my love</span> 💖</h1>
+          <p class="subtitle">
+            This isn’t just a website. It’s a little love letter you can scroll through,
+            a tiny corner of the internet that belongs only to you &amp; me.
+          </p>
+
+          <div class="big-heart">❤️</div>
+
+          <p>
+            Take your time, scroll slowly, and read every page.  
+            Each one is a piece of my heart, shaped like us.
+          </p>
+
+          <div class="highlight">
+            Every page is another reason I’m grateful for you.
+          </div>
+
+          <div class="date-pill">
+            Made with love for Valentine’s Day
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Our story -->
+    <section class="page" id="story">
+      <div class="card">
+        <div class="card-content">
+          <div class="tag">
+            💞 Our Story
+          </div>
+          <h2>How we went from “hi” to “Haan karwa dunga mummy se baat”</h2>
+          <p class="subtitle">
+            Every great love story has a beginning. Ours just happens to be my favourite one.
+          </p>
+
+          <div class="two-columns">
+            <div>
+              <p><strong>Once upon a time</strong>, there was you, there was me, and then there was this tiny moment where our paths crossed — and everything quietly changed.</p>
+              <p>
+                Since then, you’ve been:
+              </p>
+              <ul class="list">
+                <li>
+                  <span class="bullet">🌙</span>
+                  <span>The person I think about before I fall asleep.</span>
+                </li>
+                <li>
+                  <span class="bullet">🌤</span>
+                  <span>The first smile in my head when I wake up.</span>
+                </li>
+                <li>
+                  <span class="bullet">🏡</span>
+                  <span>Proof that “home” can be a person, not a place.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="memory">
+                <div class="memory-title">
+                  <span>Our beginning ✨</span>
+                
+                </div>
+                <p>
+                  I was in italy and you were in the U.S watching a movie with lia and Nene and im so glad that you were the person i called
+                </p>
+                <small>
+                  
+                </small>
+              </div>
+              <p class="quote">
+                “Somewhere between all our jokes and late-night talks, I fell in love with you
+                without even trying.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Reasons I love you -->
+    <section class="page" id="reasons">
+      <div class="card">
+        <div class="card-content">
+          <div class="tag">
+            💗 Reasons I love you
+          </div>
+          <h2>All the little things you don’t even realize you do</h2>
+          <p class="subtitle">
+            I could write a whole book, but here are a few chapters.
+          </p>
+
+          <div class="memories-grid">
+            <div class="memory">
+              <div class="memory-title">
+                <span>1. Your heart</span><span>💕</span>
+              </div>
+              <p>
+                The way you care for people, the way you listen, the way you love —
+                it’s the softest, most beautiful thing.
+              </p>
+            </div>
+            <div class="memory">
+              <div class="memory-title">
+                <span>2. Your chaos</span><span>🤍</span>
+              </div>
+              <p>
+                The weird jokes, the random rants, the way you get excited about the smallest things.
+                It makes life lighter.
+              </p>
+            </div>
+            <div class="memory">
+              <div class="memory-title">
+                <span>3. Your support</span><span>🫂</span>
+              </div>
+              <p>
+                Somehow, you always know how to calm me down.  
+                You remind me I’m not alone in anything.
+              </p>
+            </div>
+            <div class="memory">
+              <div class="memory-title">
+                <span>4. Just… you</span><span>✨</span>
+              </div>
+              <p>
+                The way you exist in my life makes ordinary days feel like something to look forward to.
+              </p>
+            </div>
+          </div>
+
+          <div class="highlight">
+            You don’t have to do anything special.  
+            You just have to be yourself, and somehow that’s already my favourite thing in the world.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Memories -->
+    <section class="page" id="memories">
+      <div class="card">
+        <div class="card-content">
+          <div class="tag">
+            📸 Our little universe
+          </div>
+          <h2>Some of my favourite memories with you</h2>
+          <p class="subtitle">
+            This is a collect of tiny days, moments, and feelings I never want to forget.
+          </p>
+
+          <div class="memories-grid">
+            <div class="memory">
+              <div class="memory-title">
+                <span>That one Trip</span><span>🍕</span>
+              </div>
+              <p>
+                I have been to a lot of places like netherlands, crotia, spain and ladhak with a lot of people, but my fav trip that i will never forget is ours in goa, the first day by the ocean, i knew i was in love just by looking at you, cuz you had one of those faces that i could look at my whole life and never get bored
+              </p>
+              <small></small>
+            </div>
+            <div class="memory">
+              <div class="memory-title">
+                <span>Your laugh</span><span>📷</span>
+              </div>
+              <p>
+                When i first talked to rinku, back when we were 'just friends' 😒, you had left the call and me and her were talking about what crazy laugh you had, but i remeber thinking to myself that i really like the way you laugh its one the reasons why i fell in love with you, i wish i could make you laugh your whole life
+              </p>
+              <small></small>
+            </div>
+            <div class="memory">
+              <div class="memory-title">
+                <span>Our future plans</span><span>✈️</span>
+              </div>
+              <p>
+                Shaadi obvio. I really wanna hike the alpes with you, i really wanna go sking with you, i really wanna try your fav south food places and i really really really wanna have a bike ride with you in ladhak.
+              </p>
+              <small>Backstory: i remember being in ladhak and thinking ill come here with my gf, toh chalna chup chap</small>
+            </div>
+            <div class="memory">
+              <div class="memory-title">
+                <span>Quiet moments</span><span>🌙</span>
+              </div>
+              <p>
+                The calls until we’re sleepy, the comfortable silences, the nights we fall asleep talking. Thank you for comming into my life and showing me emotions i never felt before
+              </p>
+              
+            </div>
+          </div>
+
+          <div class="button-row">
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Letter -->
+    <section class="page" id="letter">
+      <div class="card">
+        <div class="card-content">
+          <div class="tag">
+            Kuch dil ki baat
+          </div>
+          <h2>Something i wrote but never sent you </h2>
+          
+
+          <p>
+          Chaand bhi dekha, sitare bhi dekhe,
+Par tujh jaisa noor kahan…
+Tujh jaisa noor kahan…
+          </p>
+
+          <p>
+          Teri ek jhalak pe dil ne kaha,
+Yahi hai mera jahaan…
+Bas yahi hai mera jahaan…
+          </p>
+
+          <p>
+            Kina sona, kina sona, kina sona tu lagdi ae,
+Dil mera sajde vich jhukda jaaye…
+Jhukda jaaye… jhukda jaaye…
+          </p>
+
+          <p>
+            Tera naam loon toh mehfil mehka kare,
+Tera zikr ho toh saansein thehra kare,
+Jaise har dhadkan pukare…
+Tu hi tu… bas tu hi tu…
+          </p>
+
+          <p>Na chaand ki tamanna, na sitaron ka nasha,
+Teri aankhon mein jo dekha, woh kahin aur na mila…
+Woh kahin aur na mila…</p>
+
+<p>Ishq mera sadaa de raha hai,
+Sun le zara, sun le zara —
+Tu meri dua, tu meri wafa,
+Tu meri rehmat ka silsila…</p>
+
+          <div class="highlight">
+            So yes, this is my very extra way of saying it:  
+            <strong>I love you. A lot. Probably too much. Definitely not stopping.</strong>
+          </div>
+
+          <div class="footer-note">
+            With all my love,<br />
+            <span class="signature">Your permenant booking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Handle navigation dots click
+    const dots = document.querySelectorAll(".nav-dot");
+    const sections = document.querySelectorAll(".page");
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const target = dot.getAttribute("data-target");
+        const el = document.querySelector(target);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+
+    // Highlight active dot on scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = "#" + entry.target.id;
+            dots.forEach((dot) => {
+              dot.classList.toggle("active", dot.getAttribute("data-target") === id);
+            });
+          }
+        });
+      },
+      { threshold: 0.55 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>

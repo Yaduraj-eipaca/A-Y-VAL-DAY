@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>One Question 💘</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg: #fff4f7;
+      --card-bg: #ffffff;
+      --accent: #ff6b8b;
+      --accent-soft: #ffe1ea;
+      --text-main: #503047;
+      --text-soft: #8f6e85;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.12);
+      --radius-card: 32px;
+      --danger: #ff2d2d;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html,body{ height:100%; }
+
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ffe8f0, var(--bg));
+      color: var(--text-main);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 24px 16px;
+    }
+
+    .card{
+      width: min(760px, 100%);
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      padding: 30px 22px 26px;
+      border: 1px solid rgba(255,182,193,0.6);
+      position: relative;
+      overflow:hidden;
+      animation: fadeInUp 0.75s ease-out;
+      text-align:center;
+    }
+
+    @keyframes fadeInUp{
+      from{ opacity:0; transform: translateY(20px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 12px;
+      border-radius:999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1{
+      font-family:"Playfair Display", serif;
+      letter-spacing:.03em;
+      font-size: clamp(30px, 5vw, 40px);
+      margin-bottom: 10px;
+    }
+
+    p{
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .photo{
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(255,189,205,0.8);
+      background: #fff7fb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit: contain;
+      display:block;
+    }
+
+    .buttons{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 6px;
+    }
+
+    .btn{
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease;
+      user-select:none;
+    }
+    .btn:active{ transform: scale(0.98); }
+
+    .btn-yes{
+      background: var(--accent);
+      color: white;
+    }
+    .btn-yes:hover{ filter: brightness(1.03); }
+
+    .btn-no{
+      background: transparent;
+      border: 1px solid rgba(255,169,188,0.9);
+      color: var(--text-main);
+    }
+    .btn-no:hover{ background: #ffe4ee; }
+
+    /* Wrong answer overlay */
+    .overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .overlay.show{ display:flex; }
+
+    .wrong-box{
+      width: min(560px, 100%);
+      background: white;
+      border-radius: 26px;
+      padding: 22px 18px 18px;
+      box-shadow: var(--shadow-soft);
+      text-align:center;
+      border: 2px solid rgba(255,45,45,0.25);
+      animation: pop .18s ease-out;
+    }
+    @keyframes pop{
+      from{ transform: scale(0.96); opacity:0.6; }
+      to{ transform: scale(1); opacity:1; }
+    }
+
+    .big-x{
+      font-size: 72px;
+      line-height: 1;
+      color: var(--danger);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .wrong-title{
+      font-family:"Playfair Display", serif;
+      font-size: 30px;
+      margin-bottom: 6px;
+      color: #3a1c2f;
+    }
+
+    .wrong-sub{
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .btn-try{
+      background: rgba(255,45,45,0.1);
+      color: var(--danger);
+      border: 1px solid rgba(255,45,45,0.35);
+    }
+
+    /* Little shake when "No" clicked */
+    .shake{
+      animation: shake .35s ease-in-out;
+    }
+    @keyframes shake{
+      0%,100%{ transform: translateX(0); }
+      20%{ transform: translateX(-10px); }
+      40%{ transform: translateX(10px); }
+      60%{ transform: translateX(-7px); }
+      80%{ transform: translateX(7px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="tag">Wanted to ask you this last year 😒</div>
+    <h1>Do you wanna be my Valentine? 💖</h1>
+    <p>You can only open the card if you answer correctly 😌</p>
+
+    <div class="photo">
+      <!-- Replace photo.jpg with your file name -->
+      <img src="Piggy Photo.jpeg" alt="Us" />
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-yes" id="yesBtn">Yes 💘</button>
+      <button class="btn btn-no" id="noBtn">No 🙃</button>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="wrong-box">
+      <div class="big-x">✖</div>
+      <div class="wrong-title">Wrong answer.</div>
+      <div class="wrong-sub">Teri permenant booking hai 😋</div>
+      <button class="btn btn-try" id="tryAgainBtn">Try again</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const overlay = document.getElementById("overlay");
+    const tryAgainBtn = document.getElementById("tryAgainBtn");
+    const card = document.getElementById("card");
+
+    // YES -> go to your existing big site (unchanged)
+    yesBtn.addEventListener("click", () => {
+      window.location.href = "card.html#cover";
+    });
+
+    // NO -> show big red cross "wrong answer"
+    noBtn.addEventListener("click", () => {
+      overlay.classList.add("show");
+      card.classList.remove("shake");
+      void card.offsetWidth; // restart animation
+      card.classList.add("shake");
+    });
+
+    // Close overlay
+    tryAgainBtn.addEventListener("click", () => {
+      overlay.classList.remove("show");
+    });
+
+    // Click outside box closes too
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("show");
+    });
+  </script>
+</body>
+</html>
